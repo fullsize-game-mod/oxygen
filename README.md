@@ -13,6 +13,7 @@
 | 液体资源生成器 | 新增通电生成指定液体元素并经液体管道输出的建筑，速度可调 0～100 kg/s，支持自动化启停 | [使用、管道输出与限制](LiquidResourceGenerator/README.md) | [LiquidResourceGenerator.zip](dist/LiquidResourceGenerator.zip) |
 | 食物原料生成器 | 自动列出已加载食物配方使用的物品原料，通电生成，速度可调 0～100 kg/s，支持 DLC、其他 Mod 与自动化启停 | [使用、原料范围与限制](FoodResourceGenerator/README.md) | [FoodResourceGenerator.zip](dist/FoodResourceGenerator.zip) |
 | 植物收获物生成器 | 自动列出已加载作物的食用和非食用收获物，通电生成，速度可调 0～100 kg/s，支持自动化启停 | [使用、收获物范围与限制](PlantResourceGenerator/README.md) | [PlantResourceGenerator.zip](dist/PlantResourceGenerator.zip) |
+| 食物发电器 | 消耗所选食物（10 J/千卡）或腐烂物（600 J/kg）发电，额定 600 W，支持自动化启停 | [供料、换算与限制](FoodPowerGenerator/README.md) | [FoodPowerGenerator.zip](dist/FoodPowerGenerator.zip) |
 | 快速真空 | 点击房间内部，自动按墙和门识别整间房并清除气体，保留液体、固体与建筑，无需框选或沙盒模式 | [使用、作用范围与限制](FastVacuum/README.md) | [FastVacuum.zip](dist/FastVacuum.zip) |
 
 各 Mod 的版本、配置、使用方式和验证范围以对应目录中的说明为准。目前尚未完成游戏内验收，使用前请备份存档。
@@ -29,7 +30,7 @@
 | macOS | `~/Library/Application Support/unity.Klei.Oxygen Not Included/mods/Local/` |
 | Linux | `~/.config/unity3d/Klei/Oxygen Not Included/mods/Local/` |
 
-Windows 的文档目录若被 OneDrive 等重定向，以实际文档目录为准。以同时安装六个 Mod 为例，目录层级应为：
+Windows 的文档目录若被 OneDrive 等重定向，以实际文档目录为准。以同时安装所有 Mod 为例，目录层级应为：
 
 ```text
 mods/Local/
@@ -51,6 +52,10 @@ mods/Local/
 │   └── mod_info.yaml
 ├── PlantResourceGenerator/
 │   ├── PlantResourceGenerator.dll
+│   ├── mod.yaml
+│   └── mod_info.yaml
+├── FoodPowerGenerator/
+│   ├── FoodPowerGenerator.dll
 │   ├── mod.yaml
 │   └── mod_info.yaml
 └── FastVacuum/
@@ -82,6 +87,7 @@ dotnet build SolidResourceGenerator/SolidResourceGenerator.csproj -c Release "-p
 dotnet build LiquidResourceGenerator/LiquidResourceGenerator.csproj -c Release "-p:GameManagedPath=/absolute/path/to/Managed"
 dotnet build FoodResourceGenerator/FoodResourceGenerator.csproj -c Release "-p:GameManagedPath=/absolute/path/to/Managed"
 dotnet build PlantResourceGenerator/PlantResourceGenerator.csproj -c Release "-p:GameManagedPath=/absolute/path/to/Managed"
+dotnet build FoodPowerGenerator/FoodPowerGenerator.csproj -c Release "-p:GameManagedPath=/absolute/path/to/Managed"
 dotnet build FastVacuum/FastVacuum.csproj -c Release "-p:GameManagedPath=/absolute/path/to/Managed"
 ```
 
@@ -116,7 +122,7 @@ dotnet run --project tests/VacuumTool/VacuumTool.csproj -c Release
 
 ## 兼容性
 
-当前六个 Mod 均以 `netstandard2.1` 为目标框架，引用 Harmony 2.4.2，声明 `APIVersion: 2`。前五个 Mod 声明最低版本 `718946`；快速真空声明最低版本 `744825`。这些配置不代表已在对应游戏版本完成实测。游戏更新后，应使用当前游戏程序集重新编译并进行游戏内验证。
+当前各 Mod 均以 `netstandard2.1` 为目标框架，引用 Harmony 2.4.2，声明 `APIVersion: 2`。快速真空声明最低版本 `744825`，其余已收录的 Mod 声明最低版本 `718946`。这些配置不代表已在对应游戏版本完成实测。游戏更新后，应使用当前游戏程序集重新编译并进行游戏内验证。
 
 ## 项目结构
 
@@ -129,6 +135,7 @@ dotnet run --project tests/VacuumTool/VacuumTool.csproj -c Release
 ├── LiquidResourceGenerator/          # 液体资源生成器源码与详细说明
 ├── FoodResourceGenerator/            # 食物原料生成器源码与详细说明
 ├── PlantResourceGenerator/           # 植物收获物生成器源码与详细说明
+├── FoodPowerGenerator/               # 食物发电器源码与详细说明
 ├── FastVacuum/                       # 一键整间真空工具源码与详细说明
 ├── tests/
 │   ├── ThermalBehavior/              # 换热计算检查
