@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="Stubs.cs" />
+    <Compile Include="../../FastVacuum/FastVacuumTool.cs" Link="FastVacuumTool.cs" />
+    <Compile Include="../../FastVacuum/RoomSelection.cs" Link="RoomSelection.cs" />
+    <Compile Include="../../FastVacuum/KeyboardPatches.cs" Link="KeyboardPatches.cs" />
+    <Compile Include="../../FastVacuum/Patches.cs" Link="Patches.cs" />
+    <Compile Include="../../FastVacuum/Mod.cs" Link="Mod.cs" />
+  </ItemGroup>
+</Project>
