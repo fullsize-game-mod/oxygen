@@ -9,6 +9,7 @@
 | Mod | 功能简介 | 详细说明 | 下载 |
 | --- | --- | --- | --- |
 | 空间加热器温控 | 新增开局即可建造的独立空间温控器，无需研究，支持 −200～200°C 双向温控 | [使用、参数与限制](AdjustableSpaceHeater/README.md) | [AdjustableSpaceHeater.zip](dist/AdjustableSpaceHeater.zip) |
+| 生物克隆舱 | 选择物种，每批克隆 1～20 只，支持自动化暂停，完成后停机 | [操作与环境要求](CritterCloningPod/README.md) | [CritterCloningPod.zip](dist/CritterCloningPod.zip) |
 | 万能资源生成器 | 一台建筑切换固体、液体、气体、食物原料、植物收获物和物品，气液独立管道输出 | [使用与旧存档迁移](UniversalResourceGenerator/README.md) | [UniversalResourceGenerator.zip](dist/UniversalResourceGenerator.zip) |
 | 固体资源生成器 | 通电生成固体元素或数据磁盘等可拾取物品，固体 0～100 kg/s、物品 0～100 件/s，支持自动化启停 | [使用、资源范围与限制](SolidResourceGenerator/README.md) | [SolidResourceGenerator.zip](dist/SolidResourceGenerator.zip) |
 | 液体资源生成器 | 新增通电生成指定液体元素并经液体管道输出的建筑，速度可调 0～100 kg/s，支持自动化启停 | [使用、管道输出与限制](LiquidResourceGenerator/README.md) | [LiquidResourceGenerator.zip](dist/LiquidResourceGenerator.zip) |
@@ -36,6 +37,11 @@ Windows 的文档目录若被 OneDrive 等重定向，以实际文档目录为�
 mods/Local/
 ├── AdjustableSpaceHeater/
 │   ├── AdjustableSpaceHeater.dll
+│   ├── mod.yaml
+│   └── mod_info.yaml
+├── CritterCloningPod/
+│   ├── anim/assets/ccp_pod/
+│   ├── CritterCloningPod.dll
 │   ├── mod.yaml
 │   └── mod_info.yaml
 ├── UniversalResourceGenerator/
@@ -85,6 +91,7 @@ Windows / Linux 通常位于游戏安装目录的 `OxygenNotIncluded_Data/Manage
 
 ```sh
 dotnet build AdjustableSpaceHeater/AdjustableSpaceHeater.csproj -c Release "-p:GameManagedPath=/absolute/path/to/Managed"
+dotnet build CritterCloningPod/CritterCloningPod.csproj -c Release "-p:GameManagedPath=/absolute/path/to/Managed"
 dotnet build UniversalResourceGenerator/UniversalResourceGenerator.csproj -c Release "-p:GameManagedPath=/absolute/path/to/Managed"
 dotnet build SolidResourceGenerator/SolidResourceGenerator.csproj -c Release "-p:GameManagedPath=/absolute/path/to/Managed"
 dotnet build LiquidResourceGenerator/LiquidResourceGenerator.csproj -c Release "-p:GameManagedPath=/absolute/path/to/Managed"
@@ -95,7 +102,7 @@ dotnet build FoodPowerGenerator/FoodPowerGenerator.csproj -c Release "-p:GameMan
 
 也可以通过环境变量 `ONI_MANAGED_PATH` 指定该目录。首次构建需要联网还原 `Lib.Harmony.Ref` 2.4.2 编译引用；游戏负责提供运行时依赖。
 
-构建成功后自动更新 `dist/<Mod 名称>/`，其中包含对应 Mod 的 DLL 和两个 YAML 文件，万能资源生成器和食物发电器还包含必需的 `anim/` 目录，不包含游戏、Unity 或 Harmony DLL。构建**不会自动更新 ZIP**；发布前需将生成的整个 Mod 文件夹重新压缩为对应安装包。
+构建成功后自动更新 `dist/<Mod 名称>/`，其中包含对应 Mod 的 DLL 和两个 YAML 文件，生物克隆舱、万能资源生成器和食物发电器还包含必需的 `anim/` 目录，不包含游戏、Unity 或 Harmony DLL。构建**不会自动更新 ZIP**；发布前需将生成的整个 Mod 文件夹重新压缩为对应安装包。
 
 ## 运行独立检查
 
@@ -108,6 +115,7 @@ dotnet run --project tests/LiquidGeneration/LiquidGeneration.csproj -c Release
 dotnet run --project tests/FoodGeneration/FoodGeneration.csproj -c Release
 dotnet run --project tests/PlantGeneration/PlantGeneration.csproj -c Release
 
+dotnet run --project tests/Cloning/Cloning.csproj -c Release
 dotnet run --project tests/ResourceSidebar/ResourceSidebar.csproj -c Release
 ```
 
@@ -116,6 +124,7 @@ dotnet run --project tests/ResourceSidebar/ResourceSidebar.csproj -c Release
 - `LiquidGeneration`：液体资源生成器的生产速率、管道连接与堵塞、缓冲容量、液态温度、设置与资源列表检查，使用替身隔离游戏边界。
 - `FoodGeneration`：食物原料生成器的物品类型、质量与单位换算、生产速率、设置、缺失原料和资源列表检查，使用替身隔离游戏边界。
 - `PlantGeneration`：植物收获物发现、非食用产物与收获种子、质量换算、生产设置、无效产物及菜单隔离检查，使用替身隔离游戏边界。
+- `Cloning`：克隆数量、环境条件、暂停恢复、释放时机及自动停机。
 - `ResourceSidebar`：执行四个生成器的资源菜单补丁，按当前游戏的分类缓存与回收池行为建模，检查与原版菜单反复切换、刷新时是否出现重复资源键，包含重叠收获物。
 
 这些检查不能替代游戏内验收；侧栏显示、自动化网络、真实存档读写和 DLC 组合等仍需在游戏中确认。各 Mod 的详细验证范围见对应说明。
@@ -131,6 +140,7 @@ dotnet run --project tests/ResourceSidebar/ResourceSidebar.csproj -c Release
 ├── README.md                         # 仓库中文总览
 ├── README.en.md                      # 仓库英文总览
 ├── AdjustableSpaceHeater/            # 空间加热器温控源码与详细说明
+├── CritterCloningPod/                # 生物克隆舱源码与详细说明
 ├── UniversalResourceGenerator/       # 万能资源生成器源码与详细说明
 ├── SolidResourceGenerator/           # 固体资源生成器源码与详细说明
 ├── LiquidResourceGenerator/          # 液体资源生成器源码与详细说明
@@ -143,6 +153,7 @@ dotnet run --project tests/ResourceSidebar/ResourceSidebar.csproj -c Release
 │   ├── LiquidGeneration/             # 液体资源与管道边界检查
 │   ├── FoodGeneration/               # 食物原料生产与物品边界检查
 │   ├── PlantGeneration/              # 植物收获物生产与物品边界检查
+│   ├── Cloning/                     # 生物克隆批次检查
 │   └── ResourceSidebar/              # 跨生成器侧栏回收池检查
 └── dist/                             # 各 Mod 的可安装文件夹与 ZIP 包
 ```

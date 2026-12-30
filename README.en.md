@@ -9,6 +9,7 @@ This repository contains mods for **Oxygen Not Included**, with a separate sourc
 | Mod | Overview | Documentation | Download |
 | --- | --- | --- | --- |
 | Adjustable Space Heater | Adds an independent Space Temperature Controller available from the start without research, with bidirectional −200 to 200°C control | [Usage, settings, and limits](AdjustableSpaceHeater/README.en.md) | [AdjustableSpaceHeater.zip](dist/AdjustableSpaceHeater.zip) |
+| Critter Cloning Pod | Clone 1–20 critters per batch with automation and automatic shutoff | [Usage and habitat requirements](CritterCloningPod/README.md) (Chinese) | [CritterCloningPod.zip](dist/CritterCloningPod.zip) |
 | Universal Resource Generator | One building for solids, liquids, gases, food ingredients, harvests and items, with separate gas and liquid outputs | [Usage and save migration](UniversalResourceGenerator/README.md) (Chinese) | [UniversalResourceGenerator.zip](dist/UniversalResourceGenerator.zip) |
 | Solid Resource Generator | Generates solid elements at 0–100 kg/s or pickupable items such as data banks at 0–100 items/s, with automation control | [Usage, resource support, and limits](SolidResourceGenerator/README.md) (Chinese) | [SolidResourceGenerator.zip](dist/SolidResourceGenerator.zip) |
 | Liquid Resource Generator | Generates a selected liquid element into liquid pipes, with an adjustable 0–100 kg/s rate limited by pipe capacity and automation start/stop control | [Usage, pipe output, and limits](LiquidResourceGenerator/README.md) (Chinese) | [LiquidResourceGenerator.zip](dist/LiquidResourceGenerator.zip) |
@@ -36,6 +37,11 @@ If Windows redirects Documents through OneDrive or another service, use the actu
 mods/Local/
 ├── AdjustableSpaceHeater/
 │   ├── AdjustableSpaceHeater.dll
+│   ├── mod.yaml
+│   └── mod_info.yaml
+├── CritterCloningPod/
+│   ├── anim/assets/ccp_pod/
+│   ├── CritterCloningPod.dll
 │   ├── mod.yaml
 │   └── mod_info.yaml
 ├── UniversalResourceGenerator/
@@ -85,6 +91,7 @@ On Windows / Linux, this is usually `OxygenNotIncluded_Data/Managed` inside the 
 
 ```sh
 dotnet build AdjustableSpaceHeater/AdjustableSpaceHeater.csproj -c Release "-p:GameManagedPath=/absolute/path/to/Managed"
+dotnet build CritterCloningPod/CritterCloningPod.csproj -c Release "-p:GameManagedPath=/absolute/path/to/Managed"
 dotnet build UniversalResourceGenerator/UniversalResourceGenerator.csproj -c Release "-p:GameManagedPath=/absolute/path/to/Managed"
 dotnet build SolidResourceGenerator/SolidResourceGenerator.csproj -c Release "-p:GameManagedPath=/absolute/path/to/Managed"
 dotnet build LiquidResourceGenerator/LiquidResourceGenerator.csproj -c Release "-p:GameManagedPath=/absolute/path/to/Managed"
@@ -95,7 +102,7 @@ dotnet build FoodPowerGenerator/FoodPowerGenerator.csproj -c Release "-p:GameMan
 
 Alternatively, set the `ONI_MANAGED_PATH` environment variable. The first build needs internet access to restore the `Lib.Harmony.Ref` 2.4.2 compile-time reference. The game supplies runtime dependencies.
 
-A successful build automatically updates `dist/<mod name>/` with the mod's DLL and two YAML files. The universal resource generator and food power generator also include a required `anim/` directory. Game, Unity, and Harmony DLLs are not included. The build **does not update ZIP archives automatically**: before distribution, compress each entire generated mod folder into its corresponding installation package.
+A successful build automatically updates `dist/<mod name>/` with the mod's DLL and two YAML files. The critter cloning pod, universal resource generator and food power generator also include a required `anim/` directory. Game, Unity, and Harmony DLLs are not included. The build **does not update ZIP archives automatically**: before distribution, compress each entire generated mod folder into its corresponding installation package.
 
 ## Running isolated checks
 
@@ -107,6 +114,7 @@ dotnet run --project tests/SolidGeneration/SolidGeneration.csproj -c Release
 dotnet run --project tests/LiquidGeneration/LiquidGeneration.csproj -c Release
 dotnet run --project tests/FoodGeneration/FoodGeneration.csproj -c Release
 dotnet run --project tests/PlantGeneration/PlantGeneration.csproj -c Release
+dotnet run --project tests/Cloning/Cloning.csproj -c Release
 dotnet run --project tests/ResourceSidebar/ResourceSidebar.csproj -c Release
 ```
 
@@ -115,6 +123,7 @@ dotnet run --project tests/ResourceSidebar/ResourceSidebar.csproj -c Release
 - `LiquidGeneration`: isolated Liquid Resource Generator checks for production rate, pipe connection/blockage, buffer capacity, liquid temperatures, settings, and resource lists, using test doubles at game boundaries.
 - `FoodGeneration`: isolated Food Resource Generator checks for item identity, mass/unit conversion, production rate, settings, unavailable ingredients, and resource lists, using test doubles at game boundaries.
 - `PlantGeneration`: crop harvest discovery, nonfood harvests and harvest seeds, mass conversion, production settings, invalid prefabs, and menu isolation, using test doubles at game boundaries.
+- `Cloning` checks batch size, habitat conditions, pausing, spawn timing and automatic shutoff.
 - `ResourceSidebar`: shared category/recycle-pool modeling across vanilla and all four generators, including overlapping solid and food harvests, repeated refreshes, and menu switching.
 
 These checks do not replace in-game acceptance testing. Sidebar rendering, automation networks, actual save persistence, and DLC combinations still need in-game validation. See each mod's documentation for its detailed validation scope.
@@ -130,6 +139,7 @@ All mods currently target `netstandard2.1` and reference Harmony 2.4.2. Each `mo
 ├── README.md                         # Chinese repository overview
 ├── README.en.md                      # English repository overview
 ├── AdjustableSpaceHeater/            # Space Heater mod source and documentation
+├── CritterCloningPod/                # Critter Cloning Pod
 ├── UniversalResourceGenerator/       # Universal generator
 ├── SolidResourceGenerator/           # Solid generator mod source and documentation
 ├── LiquidResourceGenerator/          # Liquid generator mod source and documentation
@@ -142,6 +152,7 @@ All mods currently target `netstandard2.1` and reference Harmony 2.4.2. Each `mo
 │   ├── LiquidGeneration/             # Liquid production and pipe boundary checks
 │   ├── FoodGeneration/               # Food production and item boundary checks
 │   ├── PlantGeneration/              # Plant harvest and item boundary checks
+│   ├── Cloning/                     # Cloning batch checks
 │   └── ResourceSidebar/              # Cross-generator sidebar recycle-pool checks
 └── dist/                             # Installable folders and ZIP archives for each mod
 ```
