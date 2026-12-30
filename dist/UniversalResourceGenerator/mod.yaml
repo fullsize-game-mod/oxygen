@@ -1,0 +1,3 @@
+title: "万能资源生成器"
+description: "一台建筑生成固体、液体、气体、食物原料、植物收获物和可拾取物品。支持自动化控制，工作功率 120 W。"
+staticID: "local.UniversalResourceGenerator"

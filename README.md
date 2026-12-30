@@ -9,6 +9,7 @@
 | Mod | 功能简介 | 详细说明 | 下载 |
 | --- | --- | --- | --- |
 | 空间加热器温控 | 新增开局即可建造的独立空间温控器，无需研究，支持 −200～200°C 双向温控 | [使用、参数与限制](AdjustableSpaceHeater/README.md) | [AdjustableSpaceHeater.zip](dist/AdjustableSpaceHeater.zip) |
+| 万能资源生成器 | 一台建筑切换固体、液体、气体、食物原料、植物收获物和物品，气液独立管道输出 | [使用与旧存档迁移](UniversalResourceGenerator/README.md) | [UniversalResourceGenerator.zip](dist/UniversalResourceGenerator.zip) |
 | 固体资源生成器 | 通电生成固体元素或数据磁盘等可拾取物品，固体 0～100 kg/s、物品 0～100 件/s，支持自动化启停 | [使用、资源范围与限制](SolidResourceGenerator/README.md) | [SolidResourceGenerator.zip](dist/SolidResourceGenerator.zip) |
 | 液体资源生成器 | 新增通电生成指定液体元素并经液体管道输出的建筑，速度可调 0～100 kg/s，支持自动化启停 | [使用、管道输出与限制](LiquidResourceGenerator/README.md) | [LiquidResourceGenerator.zip](dist/LiquidResourceGenerator.zip) |
 | 食物原料生成器 | 自动列出已加载食物配方使用的物品原料，通电生成，速度可调 0～100 kg/s，支持 DLC、其他 Mod 与自动化启停 | [使用、原料范围与限制](FoodResourceGenerator/README.md) | [FoodResourceGenerator.zip](dist/FoodResourceGenerator.zip) |
@@ -35,6 +36,10 @@ Windows 的文档目录若被 OneDrive 等重定向，以实际文档目录为�
 mods/Local/
 ├── AdjustableSpaceHeater/
 │   ├── AdjustableSpaceHeater.dll
+│   ├── mod.yaml
+│   └── mod_info.yaml
+├── UniversalResourceGenerator/
+│   ├── UniversalResourceGenerator.dll
 │   ├── mod.yaml
 │   └── mod_info.yaml
 ├── SolidResourceGenerator/
@@ -78,6 +83,7 @@ Windows / Linux 通常位于游戏安装目录的 `OxygenNotIncluded_Data/Manage
 
 ```sh
 dotnet build AdjustableSpaceHeater/AdjustableSpaceHeater.csproj -c Release "-p:GameManagedPath=/absolute/path/to/Managed"
+dotnet build UniversalResourceGenerator/UniversalResourceGenerator.csproj -c Release "-p:GameManagedPath=/absolute/path/to/Managed"
 dotnet build SolidResourceGenerator/SolidResourceGenerator.csproj -c Release "-p:GameManagedPath=/absolute/path/to/Managed"
 dotnet build LiquidResourceGenerator/LiquidResourceGenerator.csproj -c Release "-p:GameManagedPath=/absolute/path/to/Managed"
 dotnet build FoodResourceGenerator/FoodResourceGenerator.csproj -c Release "-p:GameManagedPath=/absolute/path/to/Managed"
@@ -104,7 +110,7 @@ dotnet run --project tests/ResourceSidebar/ResourceSidebar.csproj -c Release
 ```
 
 - `ThermalBehavior`：独立空间温控器的建筑注册与配置，以及换热方向、功率预算、热容量与温度边界等检查。
-- `SolidGeneration`：固体与物品的生产速率、数据磁盘与装备的完整件数、物品进度、运行条件、设置、无效输入和资源列表等独立检查，使用替身隔离游戏边界。
+- `SolidGeneration`：固体与物品的生产速率、数据磁盘与装备的完整件数、物品进度、运行条件、设置、无效输入和资源列表等独立检查，使用替身隔离游戏边界。另覆盖万能资源生成器的六种模式、切换、双管道和设置复制。
 - `LiquidGeneration`：液体资源生成器的生产速率、管道连接与堵塞、缓冲容量、液态温度、设置与资源列表检查，使用替身隔离游戏边界。
 - `FoodGeneration`：食物原料生成器的物品类型、质量与单位换算、生产速率、设置、缺失原料和资源列表检查，使用替身隔离游戏边界。
 - `PlantGeneration`：植物收获物发现、非食用产物与收获种子、质量换算、生产设置、无效产物及菜单隔离检查，使用替身隔离游戏边界。
@@ -123,6 +129,7 @@ dotnet run --project tests/ResourceSidebar/ResourceSidebar.csproj -c Release
 ├── README.md                         # 仓库中文总览
 ├── README.en.md                      # 仓库英文总览
 ├── AdjustableSpaceHeater/            # 空间加热器温控源码与详细说明
+├── UniversalResourceGenerator/       # 万能资源生成器源码与详细说明
 ├── SolidResourceGenerator/           # 固体资源生成器源码与详细说明
 ├── LiquidResourceGenerator/          # 液体资源生成器源码与详细说明
 ├── FoodResourceGenerator/            # 食物原料生成器源码与详细说明

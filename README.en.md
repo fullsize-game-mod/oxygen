@@ -9,6 +9,7 @@ This repository contains mods for **Oxygen Not Included**, with a separate sourc
 | Mod | Overview | Documentation | Download |
 | --- | --- | --- | --- |
 | Adjustable Space Heater | Adds an independent Space Temperature Controller available from the start without research, with bidirectional −200 to 200°C control | [Usage, settings, and limits](AdjustableSpaceHeater/README.en.md) | [AdjustableSpaceHeater.zip](dist/AdjustableSpaceHeater.zip) |
+| Universal Resource Generator | One building for solids, liquids, gases, food ingredients, harvests and items, with separate gas and liquid outputs | [Usage and save migration](UniversalResourceGenerator/README.md) (Chinese) | [UniversalResourceGenerator.zip](dist/UniversalResourceGenerator.zip) |
 | Solid Resource Generator | Generates solid elements at 0–100 kg/s or pickupable items such as data banks at 0–100 items/s, with automation control | [Usage, resource support, and limits](SolidResourceGenerator/README.md) (Chinese) | [SolidResourceGenerator.zip](dist/SolidResourceGenerator.zip) |
 | Liquid Resource Generator | Generates a selected liquid element into liquid pipes, with an adjustable 0–100 kg/s rate limited by pipe capacity and automation start/stop control | [Usage, pipe output, and limits](LiquidResourceGenerator/README.md) (Chinese) | [LiquidResourceGenerator.zip](dist/LiquidResourceGenerator.zip) |
 | Food Resource Generator | Discovers item ingredients from loaded food recipes and generates them at 0–100 kg/s, with DLC, mod recipe, and automation support | [Usage, ingredients, and limits](FoodResourceGenerator/README.md) (Chinese) | [FoodResourceGenerator.zip](dist/FoodResourceGenerator.zip) |
@@ -35,6 +36,10 @@ If Windows redirects Documents through OneDrive or another service, use the actu
 mods/Local/
 ├── AdjustableSpaceHeater/
 │   ├── AdjustableSpaceHeater.dll
+│   ├── mod.yaml
+│   └── mod_info.yaml
+├── UniversalResourceGenerator/
+│   ├── UniversalResourceGenerator.dll
 │   ├── mod.yaml
 │   └── mod_info.yaml
 ├── SolidResourceGenerator/
@@ -78,6 +83,7 @@ On Windows / Linux, this is usually `OxygenNotIncluded_Data/Managed` inside the 
 
 ```sh
 dotnet build AdjustableSpaceHeater/AdjustableSpaceHeater.csproj -c Release "-p:GameManagedPath=/absolute/path/to/Managed"
+dotnet build UniversalResourceGenerator/UniversalResourceGenerator.csproj -c Release "-p:GameManagedPath=/absolute/path/to/Managed"
 dotnet build SolidResourceGenerator/SolidResourceGenerator.csproj -c Release "-p:GameManagedPath=/absolute/path/to/Managed"
 dotnet build LiquidResourceGenerator/LiquidResourceGenerator.csproj -c Release "-p:GameManagedPath=/absolute/path/to/Managed"
 dotnet build FoodResourceGenerator/FoodResourceGenerator.csproj -c Release "-p:GameManagedPath=/absolute/path/to/Managed"
@@ -103,7 +109,7 @@ dotnet run --project tests/ResourceSidebar/ResourceSidebar.csproj -c Release
 ```
 
 - `ThermalBehavior`: independent controller registration and configuration, plus heat-exchange direction, power budget, heat capacity, and temperature boundaries.
-- `SolidGeneration`: isolated solid and item production checks, including data bank identity, whole equipment units, fractional progress, rates, settings, operating conditions, invalid inputs, and resource menus, using test doubles at game boundaries.
+- `SolidGeneration`: isolated solid and item production checks, including data bank identity, whole equipment units, fractional progress, rates, settings, operating conditions, invalid inputs, and resource menus, using test doubles at game boundaries. Also covers all six universal generator modes and both pipe outputs.
 - `LiquidGeneration`: isolated Liquid Resource Generator checks for production rate, pipe connection/blockage, buffer capacity, liquid temperatures, settings, and resource lists, using test doubles at game boundaries.
 - `FoodGeneration`: isolated Food Resource Generator checks for item identity, mass/unit conversion, production rate, settings, unavailable ingredients, and resource lists, using test doubles at game boundaries.
 - `PlantGeneration`: crop harvest discovery, nonfood harvests and harvest seeds, mass conversion, production settings, invalid prefabs, and menu isolation, using test doubles at game boundaries.
@@ -122,6 +128,7 @@ All mods currently target `netstandard2.1` and reference Harmony 2.4.2. Each `mo
 ├── README.md                         # Chinese repository overview
 ├── README.en.md                      # English repository overview
 ├── AdjustableSpaceHeater/            # Space Heater mod source and documentation
+├── UniversalResourceGenerator/       # Universal generator
 ├── SolidResourceGenerator/           # Solid generator mod source and documentation
 ├── LiquidResourceGenerator/          # Liquid generator mod source and documentation
 ├── FoodResourceGenerator/            # Food ingredient generator source and documentation
