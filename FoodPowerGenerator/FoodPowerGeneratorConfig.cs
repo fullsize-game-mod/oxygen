@@ -7,7 +7,6 @@ namespace FoodPowerGenerator
     public sealed class FoodPowerGeneratorConfig : IBuildingConfig
     {
         public const string ID = "FoodPowerGenerator";
-        internal const int Watts = 600;
         internal const int StorageCapacityKg = 20;
         private const int RotStorageCapacityKg = 5;
 
@@ -17,8 +16,12 @@ namespace FoodPowerGenerator
                 100, 30f, BUILDINGS.CONSTRUCTION_MASS_KG.TIER3, MATERIALS.ALL_METALS, 1600f,
                 BuildLocationRule.OnFloor, BUILDINGS.DECOR.PENALTY.TIER2, NOISE_POLLUTION.NOISY.TIER5, 0.2f);
             def.RequiresPowerOutput = true;
-            def.GeneratorWattageRating = Watts;
-            def.GeneratorBaseCapacity = Watts;
+            // 建筑定义共用额定峰值，实际输出由每台机器正在消耗的燃料决定。
+            float peakWatts = FoodPowerGenerator.JoulesPerRotKg;
+            foreach (var food in EdiblesManager.GetAllFoodTypes())
+                peakWatts = Mathf.Max(peakWatts, FoodPowerGenerator.FoodWatts(food.CaloriesPerUnit));
+            def.GeneratorWattageRating = peakWatts;
+            def.GeneratorBaseCapacity = peakWatts;
             def.PowerOutputOffset = new CellOffset(0, 0);
             def.ViewMode = OverlayModes.Power.ID;
             def.LogicInputPorts = LogicOperationalController.CreateSingleInputPortList(new CellOffset(0, 1));
