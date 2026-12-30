@@ -13,8 +13,7 @@ namespace FoodPowerGenerator
 
         public override BuildingDef CreateBuildingDef()
         {
-            // 复用煤炭发电机外观，不添加煤炭消耗或废气组件。
-            var def = BuildingTemplates.CreateBuildingDef(ID, 3, 3, "generatorphos_kanim",
+            var def = BuildingTemplates.CreateBuildingDef(ID, 3, 3, "fpg_apple_mill_kanim",
                 100, 30f, BUILDINGS.CONSTRUCTION_MASS_KG.TIER3, MATERIALS.ALL_METALS, 1600f,
                 BuildLocationRule.OnFloor, BUILDINGS.DECOR.PENALTY.TIER2, NOISE_POLLUTION.NOISY.TIER5, 0.2f);
             def.RequiresPowerOutput = true;

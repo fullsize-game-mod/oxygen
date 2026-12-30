@@ -60,6 +60,7 @@ mods/Local/
 │   ├── mod.yaml
 │   └── mod_info.yaml
 └── FoodPowerGenerator/
+    ├── anim/assets/fpg_apple_mill/
     ├── FoodPowerGenerator.dll
     ├── mod.yaml
     └── mod_info.yaml
@@ -94,7 +95,7 @@ dotnet build FoodPowerGenerator/FoodPowerGenerator.csproj -c Release "-p:GameMan
 
 Alternatively, set the `ONI_MANAGED_PATH` environment variable. The first build needs internet access to restore the `Lib.Harmony.Ref` 2.4.2 compile-time reference. The game supplies runtime dependencies.
 
-A successful build automatically updates `dist/<mod name>/` with the mod's DLL and two YAML files. The universal generator also includes a required `anim/` directory. Game, Unity, and Harmony DLLs are not included. The build **does not update ZIP archives automatically**: before distribution, compress each entire generated mod folder into its corresponding installation package.
+A successful build automatically updates `dist/<mod name>/` with the mod's DLL and two YAML files. The universal resource generator and food power generator also include a required `anim/` directory. Game, Unity, and Harmony DLLs are not included. The build **does not update ZIP archives automatically**: before distribution, compress each entire generated mod folder into its corresponding installation package.
 
 ## Running isolated checks
 
