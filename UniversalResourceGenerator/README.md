@@ -1,6 +1,14 @@
-# 万能资源生成器 1.0.0
+# 万能资源生成器 1.1.0
 
 [下载安装包](../dist/UniversalResourceGenerator.zip) 并按[仓库安装说明](../README.md#安装)解压。新游戏只需启用这一个 Mod。
+
+## 晶体合成舱
+
+![断电、待机与生产动画预览](art/preview.gif)
+
+更新时请复制整个 Mod 目录，保留 `anim/assets/urg_chamber/` 下的贴图和两个动画文件。1.0.0 的建筑 ID 和存档字段保持不变。
+
+美术源文件是 [chamber.svg](art/chamber.svg)。修改后在可加载 `sharp` 的 Node.js 环境下运行 `node UniversalResourceGenerator/art/export.cjs`，再按仓库说明编译。导出格式参考 [kanimal-SE](https://github.com/skairunner/kanimal-SE/blob/main/kanimal/Writer/KanimWriter.cs)。常规编译和游玩不需要 Node.js。
 
 ## 使用
 
@@ -28,4 +36,4 @@
 
 ## 验证范围
 
-运行 `dotnet run --project tests/SolidGeneration -c Release` 检查六类产物、模式切换、管道条件、速度与设置复制。测试使用游戏接口替身。当前安装包使用 [ONIMods 编译引用](https://github.com/peterhaneve/ONIMods/tree/main/Lib) 构建，未随包分发引用程序集。侧栏刷新、真实双管网、自动化、存读档和旧版共存仍需在游戏中验证。
+运行 `dotnet run --project tests/SolidGeneration -c Release` 检查六类产物、模式切换、管道条件、速度与设置复制。测试使用游戏接口替身。当前安装包使用 [ONIMods 编译引用](https://github.com/peterhaneve/ONIMods/tree/main/Lib) 构建，未随包分发引用程序集。建筑显示和动画切换、侧栏刷新、真实双管网、自动化、存读档和旧版共存仍需在游戏中验证。

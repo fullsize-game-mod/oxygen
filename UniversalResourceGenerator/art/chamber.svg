@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="480" viewBox="0 0 240 480">
+<defs>
+  <linearGradient id="shell" x2="0" y2="1">
+    <stop stop-color="#c9ffe5"/><stop offset=".18" stop-color="#63dfc8"/><stop offset=".7" stop-color="#25a79f"/><stop offset="1" stop-color="#176578"/>
+  </linearGradient>
+  <linearGradient id="brass">
+    <stop stop-color="#b15336"/><stop offset=".23" stop-color="#ffb750"/><stop offset=".4" stop-color="#ffe191"/><stop offset=".63" stop-color="#ffa442"/><stop offset="1" stop-color="#a63c33"/>
+  </linearGradient>
+  <linearGradient id="metal" x2="0" y2="1">
+    <stop stop-color="#8699ae"/><stop offset=".28" stop-color="#4e6278"/><stop offset="1" stop-color="#2b2e49"/>
+  </linearGradient>
+  <linearGradient id="glass">
+    <stop stop-color="#339dbc"/><stop offset=".15" stop-color="#24416b"/><stop offset=".6" stop-color="#161e44"/><stop offset=".94" stop-color="#225476"/><stop offset="1" stop-color="#70c4c1"/>
+  </linearGradient>
+  <radialGradient id="halo"><stop stop-color="#82ffff"/><stop offset=".52" stop-color="#20eed9" stop-opacity=".65"/><stop offset="1" stop-color="#00deef" stop-opacity="0"/></radialGradient>
+  <g id="rail">
+    <path d="M58 129Q21 130 21 162V274Q21 302 54 302" fill="none" stroke-width="33"/>
+    <path d="M58 129Q21 130 21 162V274Q21 302 54 302" fill="none" stroke="#b65934" stroke-width="19"/>
+    <path d="M53 125Q17 129 17 162V271Q17 290 31 293" fill="none" stroke="#ffa444" stroke-width="11"/>
+    <path d="M33 132Q14 142 14 157M14 177V258" fill="none" stroke="#ffdf91" stroke-width="4"/>
+    <path d="M7 159H39V180H7ZM7 248H39V269H7Z" fill="url(#metal)" stroke-width="6"/>
+  </g>
+  <g id="screw" stroke-width="4">
+    <circle r="8" fill="#a3babd"/><path d="M-3 3L3-3"/>
+  </g>
+</defs>
+<g stroke="#19182e" stroke-width="8" stroke-linejoin="round" stroke-linecap="round">
+  <use href="#rail"/><use href="#rail" transform="translate(240) scale(-1 1)"/>
+  <!-- 顶部散热片和相互咬合的铜箍 -->
+  <rect x="73" y="12" width="94" height="60" rx="14" fill="url(#metal)"/>
+  <path d="M92 19V47M120 19V47M148 19V47" stroke-width="11"/>
+  <rect x="52" y="36" width="136" height="32" rx="12" fill="url(#brass)"/>
+  <rect x="38" y="84" width="164" height="261" rx="49" fill="url(#glass)"/>
+  <path d="M48 125V296M192 125V296" stroke="#0e1931" stroke-width="11"/>
+  <!-- 悬浮晶体与磁场 -->
+  <g id="field">
+    <ellipse cx="120" cy="214" rx="80" ry="107" fill="url(#halo)" stroke="none"/>
+    <path d="M78 131L96 165H144L162 131M78 298L96 270H144L162 298" fill="#61ffed" opacity=".25" stroke="none"/>
+    <ellipse cx="120" cy="277" rx="39" ry="9" stroke="#65ffec" stroke-width="5" fill="none"/>
+  </g>
+  <g id="core">
+    <path d="M120 151L162 191L151 231L120 263L87 231L78 191Z" fill="#3b6ee4" stroke="#111837" stroke-width="10"/>
+    <g stroke="none">
+      <path d="M120 151L162 191L120 180L78 191Z" fill="#cffff9"/>
+      <path d="M78 191L120 180L103 218L87 231Z" fill="#66fff0"/>
+      <path d="M120 180L162 191L151 231L136 218Z" fill="#04cde0"/>
+      <path d="M120 180L136 218L120 263L103 218Z" fill="#26f4cb"/>
+      <path d="M120 180L121 213L103 218Z" fill="#fbffff"/>
+      <path d="M103 218L120 263L87 231Z" fill="#0790c8"/>
+      <path d="M120 151L120 180L78 191Z" fill="white"/>
+    </g>
+  </g>
+  <g id="spark" fill="#fffeb2" stroke="none">
+    <path d="M162 148L166 160L176 164L166 168L162 180L158 168L148 164L158 160Z"/>
+    <path d="M74 224L77 234L85 237L77 240L74 250L71 240L63 237L71 234Z"/>
+    <circle cx="160" cy="251" r="4"/><circle cx="86" cy="163" r="3"/>
+  </g>
+  <path d="M64 152V198M64 210V214M176 212V260" stroke="#bdfcff" opacity=".52" stroke-width="7"/>
+  <path d="M55 109H185L164 135H76Z" fill="url(#metal)"/>
+  <path d="M90 133H150" stroke="#75fbd6" stroke-width="5"/>
+  <path d="M25 100Q25 79 49 59H191Q215 79 215 100V114H25Z" fill="url(#shell)"/>
+  <path d="M40 86L54 68H112" stroke="#ccffe5" stroke-width="6" fill="none"/>
+  <use href="#screw" x="50" y="94"/><use href="#screw" x="190" y="94"/>
+  <rect x="78" y="72" width="84" height="30" rx="13" fill="#182941" stroke-width="6"/>
+  <path id="led" d="M94 87H146" stroke="#65ffcb" stroke-width="10"/>
+  <!-- 底座、出料槽和能源徽章 -->
+  <path d="M30 355H210V466H30Z" fill="url(#metal)"/>
+  <path d="M56 300L76 281H164L184 300V325H56Z" fill="url(#metal)"/>
+  <rect x="24" y="298" width="192" height="34" rx="12" fill="url(#brass)"/>
+  <path d="M20 350L36 325H204L220 350V394L200 408H40L20 394Z" fill="url(#shell)"/>
+  <path d="M32 349L43 335H75" fill="none" stroke="#b7ffe1" stroke-width="6"/>
+  <path d="M44 358H66M44 376H66M174 358H196M174 376H196" stroke-width="9"/>
+  <path d="M80 346L120 323L160 346V384L120 407L80 384Z" fill="url(#metal)"/>
+  <path d="M121 339L100 369H116L111 392L141 357H124L132 339Z" fill="#ffcd58" stroke-width="4"/>
+  <path d="M13 447L32 421H208L227 447V470H13Z" fill="url(#metal)"/>
+  <path d="M77 469V445Q77 437 87 437H153Q163 437 163 445V469Z" fill="#101528"/>
+  <path d="M91 452H149" stroke="#425473" stroke-width="6"/>
+  <path d="M33 454L46 434M53 454L66 434M174 454L187 434M194 454L207 434" stroke="#ffb844" stroke-width="8"/>
+</g>
+</svg>

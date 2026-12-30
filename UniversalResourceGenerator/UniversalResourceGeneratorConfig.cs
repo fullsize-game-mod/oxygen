@@ -9,8 +9,7 @@ namespace UniversalResourceGenerator
 
         public override BuildingDef CreateBuildingDef()
         {
-            // 复用氧气扩散器的外观，不引入其耗藻、气压或供料逻辑。
-            BuildingDef def = BuildingTemplates.CreateBuildingDef(ID, 1, 2, "mineraldeoxidizer_kanim",
+            BuildingDef def = BuildingTemplates.CreateBuildingDef(ID, 1, 2, "urg_chamber_kanim",
                 100, 30f, BUILDINGS.CONSTRUCTION_MASS_KG.TIER3, MATERIALS.ALL_METALS, 1600f,
                 BuildLocationRule.OnFloor, BUILDINGS.DECOR.PENALTY.TIER1, NOISE_POLLUTION.NONE, 0.2f);
             def.RequiresPowerInput = true;

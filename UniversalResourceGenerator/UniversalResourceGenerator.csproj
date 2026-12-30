@@ -4,7 +4,7 @@
     <LangVersion>latest</LangVersion>
     <AssemblyName>UniversalResourceGenerator</AssemblyName>
     <RootNamespace>UniversalResourceGenerator</RootNamespace>
-    <Version>1.0.0</Version>
+    <Version>1.1.0</Version>
     <Deterministic>true</Deterministic>
     <EnableNETAnalyzers>true</EnableNETAnalyzers>
     <GameManagedPath Condition="'$(GameManagedPath)' == ''">$(ONI_MANAGED_PATH)</GameManagedPath>
@@ -13,6 +13,9 @@
 
   <!-- 游戏提供运行时依赖，安装包只包含本 Mod。 -->
   <ItemGroup>
+    <ChamberAsset Include="anim/assets/urg_chamber/urg_chamber.png" />
+    <ChamberAsset Include="anim/assets/urg_chamber/urg_chamber_build.bytes" />
+    <ChamberAsset Include="anim/assets/urg_chamber/urg_chamber_anim.bytes" />
     <Compile Include="../Shared/CropProducts.cs" Link="CropProducts.cs" />
     <Compile Include="../SolidResourceGenerator/SolidResourceSupport.cs" Link="SolidResourceSupport.cs" />
     <Compile Include="../SolidResourceGenerator/ItemResourceSupport.cs" Link="ItemResourceSupport.cs" />
@@ -33,6 +36,7 @@
   </Target>
 
   <Target Name="PackageMod" AfterTargets="Build">
+    <Copy SourceFiles="@(ChamberAsset)" DestinationFolder="$(ModOutputPath)/anim/assets/urg_chamber" />
     <MakeDir Directories="$(ModOutputPath)" />
     <Copy SourceFiles="$(TargetPath);$(MSBuildProjectDirectory)/mod.yaml;$(MSBuildProjectDirectory)/mod_info.yaml" DestinationFolder="$(ModOutputPath)" />
   </Target>

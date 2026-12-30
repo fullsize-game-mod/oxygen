@@ -39,6 +39,7 @@ mods/Local/
 │   ├── mod.yaml
 │   └── mod_info.yaml
 ├── UniversalResourceGenerator/
+│   ├── anim/assets/urg_chamber/
 │   ├── UniversalResourceGenerator.dll
 │   ├── mod.yaml
 │   └── mod_info.yaml
@@ -93,7 +94,7 @@ dotnet build FoodPowerGenerator/FoodPowerGenerator.csproj -c Release "-p:GameMan
 
 也可以通过环境变量 `ONI_MANAGED_PATH` 指定该目录。首次构建需要联网还原 `Lib.Harmony.Ref` 2.4.2 编译引用；游戏负责提供运行时依赖。
 
-构建成功后自动更新 `dist/<Mod 名称>/`，其中仅包含对应 Mod 的 DLL 和两个 YAML 文件，不包含游戏、Unity 或 Harmony DLL。构建**不会自动更新 ZIP**；发布前需将生成的整个 Mod 文件夹重新压缩为对应安装包。
+构建成功后自动更新 `dist/<Mod 名称>/`，其中包含对应 Mod 的 DLL 和两个 YAML 文件，万能资源生成器还包含必需的 `anim/` 目录，不包含游戏、Unity 或 Harmony DLL。构建**不会自动更新 ZIP**；发布前需将生成的整个 Mod 文件夹重新压缩为对应安装包。
 
 ## 运行独立检查
 
