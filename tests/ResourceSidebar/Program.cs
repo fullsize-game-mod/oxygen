@@ -2,10 +2,10 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-static Dictionary<Tag, HashSet<Tag>> Options(object generator)
+static Dictionary<Tag, HashSet<Tag>> Options(object generator, Dictionary<Tag, HashSet<Tag>> input = null)
 {
     var filter = new Filterable { Component = generator };
-    var options = new Dictionary<Tag, HashSet<Tag>> { [GameTags.Void] = new HashSet<Tag> { GameTags.Void } };
+    var options = input ?? new Dictionary<Tag, HashSet<Tag>> { [GameTags.Void] = new HashSet<Tag> { GameTags.Void } };
     SolidResourceGenerator.GeneratorSolidOptionsPatch.Postfix(filter, ref options);
     LiquidResourceGenerator.GeneratorLiquidOptionsPatch.Postfix(filter, ref options);
     FoodResourceGenerator.GeneratorFoodOptionsPatch.Postfix(filter, ref options);
@@ -21,6 +21,34 @@ var solid = Options(new SolidResourceGenerator.SolidResourceGenerator());
 var liquid = Options(new LiquidResourceGenerator.LiquidResourceGenerator());
 var food = Options(new FoodResourceGenerator.FoodResourceGenerator());
 var plant = Options(new PlantResourceGenerator.PlantResourceGenerator());
+// Another patch may supply Void under multiple categories. A generator must
+// rebuild its own none category rather than propagate those misplaced rows.
+var alteredInput = new Dictionary<Tag, HashSet<Tag>>
+{
+    [GameTags.Void] = new HashSet<Tag> { GameTags.Void },
+    [GameTags.Other] = new HashSet<Tag> { GameTags.Void }
+};
+foreach (var generator in new object[]
+{
+    new SolidResourceGenerator.SolidResourceGenerator(),
+    new LiquidResourceGenerator.LiquidResourceGenerator(),
+    new FoodResourceGenerator.FoodResourceGenerator(),
+    new PlantResourceGenerator.PlantResourceGenerator()
+})
+{
+    var normalized = Options(generator, alteredInput);
+    foreach (var entry in normalized)
+        if (entry.Key != GameTags.Void && entry.Value.Contains(GameTags.Void))
+            throw new Exception(generator.GetType().Name + " propagates a misplaced Void row.");
+    var screen = new SidebarPool();
+    for (int refresh = 0; refresh < 30; refresh++)
+    {
+        screen.SetData(normalized);
+        screen.SetData(solid);
+    }
+}
+if (alteredInput.Count != 2 || !alteredInput[GameTags.Other].Contains(GameTags.Void))
+    throw new Exception("Normalizing the menu must not mutate shared input collections.");
 var menus = new[] { vanilla, solid, liquid, food, plant };
 foreach (var first in menus)
 foreach (var second in menus)
@@ -45,7 +73,7 @@ foreach (var menu in menus)
         if (entry.Key != GameTags.Void && entry.Value.Contains(GameTags.Void))
             throw new Exception("The none row cannot also appear in a resource category.");
 }
-Console.WriteLine("PASS: repeated refresh and every switch between vanilla, solid, liquid, food and plant menus; overlapping solid/food harvests; no duplicate recycle keys; canonical none category.");
+Console.WriteLine("PASS: repeated refresh and every switch between vanilla, solid, liquid, food and plant menus; overlapping solid/food harvests; altered input categories; no duplicate recycle keys; canonical none category; shared-input isolation.");
 
 sealed class SidebarPool
 {

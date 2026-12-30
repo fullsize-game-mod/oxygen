@@ -33,14 +33,12 @@ namespace LiquidResourceGenerator
                 return;
 
             // 单独构建完整元素列表，不把未发现元素写入原版可能共享的发现记录。
-            var options = new Dictionary<Tag, HashSet<Tag>>();
-            if (__result != null)
-                foreach (var entry in __result)
-                {
-                    // 沿用原版“无选择”项所在的分类，保留清除选择的入口。
-                    if (entry.Value.Contains(GameTags.Void))
-                        options.Add(entry.Key, new HashSet<Tag> { GameTags.Void });
-                }
+            // 与原版及其他生成器保持一致，不能继承被其他补丁移入普通分类的 Void 行。
+            // 同一标签跨分类缓存会在侧栏刷新时引发回收池重复键异常。
+            var options = new Dictionary<Tag, HashSet<Tag>>
+            {
+                [GameTags.Void] = new HashSet<Tag> { GameTags.Void }
+            };
 
             foreach (Element element in ElementLoader.elements)
             {

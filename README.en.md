@@ -9,6 +9,7 @@ This repository contains mods for **Oxygen Not Included**, with a separate sourc
 | Mod | Overview | Documentation | Download |
 | --- | --- | --- | --- |
 | Adjustable Space Heater | Adds an independent Space Temperature Controller available from the start without research, with bidirectional −200 to 200°C control | [Usage, settings, and limits](AdjustableSpaceHeater/README.en.md) | [AdjustableSpaceHeater.zip](dist/AdjustableSpaceHeater.zip) |
+| Super Air Conditioner | Cycles through connected gas cells up to 10 tiles from the building at up to 1 kg/s, without pipes | [Usage and range](SuperAirConditioner/README.md) (Chinese) | [SuperAirConditioner.zip](dist/SuperAirConditioner.zip) |
 | Critter Cloning Pod | Clone 1–20 critters per batch with automation and automatic shutoff | [Usage and habitat requirements](CritterCloningPod/README.md) (Chinese) | [CritterCloningPod.zip](dist/CritterCloningPod.zip) |
 | Universal Resource Generator | One building for solids, liquids, gases, food ingredients, harvests and items, with separate gas and liquid outputs | [Usage and save migration](UniversalResourceGenerator/README.md) (Chinese) | [UniversalResourceGenerator.zip](dist/UniversalResourceGenerator.zip) |
 | Solid Resource Generator | Generates solid elements at 0–100 kg/s or pickupable items such as data banks at 0–100 items/s, with automation control | [Usage, resource support, and limits](SolidResourceGenerator/README.md) (Chinese) | [SolidResourceGenerator.zip](dist/SolidResourceGenerator.zip) |
@@ -17,6 +18,7 @@ This repository contains mods for **Oxygen Not Included**, with a separate sourc
 | Plant Resource Generator | Discovers edible and nonfood crop harvests from loaded plants and generates them at 0–100 kg/s, with automation support | [Usage, harvests, and limits](PlantResourceGenerator/README.md) (Chinese) | [PlantResourceGenerator.zip](dist/PlantResourceGenerator.zip) |
 | Food Power Generator | Outputs 1 W per kcal per serving for 10 seconds. Uses rot piles first (600 W). Supports automation. | [Fuel, conversion, and limits](FoodPowerGenerator/README.md) (Chinese) | [FoodPowerGenerator.zip](dist/FoodPowerGenerator.zip) |
 | Fast Vacuum | Click inside a room to detect its walls and doors and remove all room gas, preserving liquids, solids, and buildings without dragging or sandbox mode | [Usage, scope, and limits](FastVacuum/README.md) (Chinese) | [FastVacuum.zip](dist/FastVacuum.zip) |
+| 200/500 kW Wire Capacity | Raises Heavi-Watt wires and joint plates to 500 kW and other wires and bridges to 200 kW. All wires can run through walls and floor tiles | [Scope and installation](WireCapacity200kW/README.md) (Chinese) | [WireCapacity200kW.zip](dist/WireCapacity200kW.zip) |
 
 See each mod's documentation for its version, settings, usage, and validation scope. In-game acceptance testing has not been completed; back up your saves before use. In-game mod names and custom strings are currently in Chinese.
 
@@ -71,8 +73,12 @@ mods/Local/
 │   ├── FoodPowerGenerator.dll
 │   ├── mod.yaml
 │   └── mod_info.yaml
-└── FastVacuum/
-    ├── FastVacuum.dll
+├── FastVacuum/
+│   ├── FastVacuum.dll
+│   ├── mod.yaml
+│   └── mod_info.yaml
+└── WireCapacity200kW/
+    ├── WireCapacity200kW.dll
     ├── mod.yaml
     └── mod_info.yaml
 ```
@@ -104,6 +110,7 @@ dotnet build FoodResourceGenerator/FoodResourceGenerator.csproj -c Release "-p:G
 dotnet build PlantResourceGenerator/PlantResourceGenerator.csproj -c Release "-p:GameManagedPath=/absolute/path/to/Managed"
 dotnet build FoodPowerGenerator/FoodPowerGenerator.csproj -c Release "-p:GameManagedPath=/absolute/path/to/Managed"
 dotnet build FastVacuum/FastVacuum.csproj -c Release "-p:GameManagedPath=/absolute/path/to/Managed"
+dotnet build WireCapacity200kW/WireCapacity200kW.csproj -c Release "-p:GameManagedPath=/absolute/path/to/Managed"
 ```
 
 Alternatively, set the `ONI_MANAGED_PATH` environment variable. The first build needs internet access to restore the `Lib.Harmony.Ref` 2.4.2 compile-time reference. The game supplies runtime dependencies.
@@ -138,7 +145,7 @@ These checks do not replace in-game acceptance testing. Sidebar rendering, autom
 
 ## Compatibility
 
-All listed mods currently target `netstandard2.1`, reference Harmony 2.4.2, and declare `APIVersion: 2`. Fast Vacuum declares minimum build `744825`. The other mods declare `718946`. These settings do not establish successful in-game testing on that build. After game updates, rebuild against the current game assemblies and validate in-game behavior.
+All listed mods currently target `netstandard2.1`, reference Harmony 2.4.2, and declare `APIVersion: 2`. Fast Vacuum declares minimum build `744825`, and Wire Capacity declares `764025`. The other mods declare `718946`. These settings do not establish successful in-game testing on that build. After game updates, rebuild against the current game assemblies and validate in-game behavior.
 
 ## Project structure
 

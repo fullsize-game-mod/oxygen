@@ -150,7 +150,9 @@ filter.Initialize(generator);
 LiquidResourceGenerator.GeneratorLiquidOptionsPatch.Postfix(filter, ref options);
 Check(options[water.materialCategory].SetEquals(new[] { water.tag, oxygen.tag }) &&
     options[metal.materialCategory].SetEquals(new[] { metal.tag }) &&
-    options[GameTags.Other].SetEquals(new[] { GameTags.Void, unknown.tag }) && options.Count == 3, "必须列出未发现的有效液体、正确分类并保留无选择项");
+    options[GameTags.Other].SetEquals(new[] { unknown.tag }) &&
+    options[GameTags.Void].SetEquals(new[] { GameTags.Void }) && options.Count == 4,
+    "必须列出未发现的有效液体，且无选择项只能使用原版保留分类");
 Check(originalOptions[GameTags.Other].Contains(food) && originalOptions[water.materialCategory].Count == 1, "不能修改原版字典或共享集合");
 options[water.materialCategory].Clear();
 Check(originalOptions[water.materialCategory].Contains(water.tag), "新列表必须与发现记录独立");

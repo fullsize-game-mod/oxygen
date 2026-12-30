@@ -1,0 +1,3 @@
+title: "电线负荷 200／500 千瓦"
+description: "高负荷电线、高负荷导线及对应接合板的最大负荷为 500 千瓦，其他电线和线桥为 200 千瓦。所有电线均可穿过墙体和地砖。"
+staticID: "local.WireCapacity200kW"

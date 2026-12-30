@@ -9,6 +9,7 @@
 | Mod | 功能简介 | 详细说明 | 下载 |
 | --- | --- | --- | --- |
 | 空间加热器温控 | 新增开局即可建造的独立空间温控器，无需研究，支持 −200～200°C 双向温控 | [使用、参数与限制](AdjustableSpaceHeater/README.md) | [AdjustableSpaceHeater.zip](dist/AdjustableSpaceHeater.zip) |
+| 超级空调 | 无需管道，轮流调节机身外 10 格内连通的气体，循环流量最高 1 kg/s | [使用与循环范围](SuperAirConditioner/README.md) | [SuperAirConditioner.zip](dist/SuperAirConditioner.zip) |
 | 生物克隆舱 | 选择物种，每批克隆 1～20 只，支持自动化暂停，完成后停机 | [操作与环境要求](CritterCloningPod/README.md) | [CritterCloningPod.zip](dist/CritterCloningPod.zip) |
 | 万能资源生成器 | 一台建筑切换固体、液体、气体、食物原料、植物收获物和物品，气液独立管道输出 | [使用与旧存档迁移](UniversalResourceGenerator/README.md) | [UniversalResourceGenerator.zip](dist/UniversalResourceGenerator.zip) |
 | 固体资源生成器 | 通电生成固体元素或数据磁盘等可拾取物品，固体 0～100 kg/s、物品 0～100 件/s，支持自动化启停 | [使用、资源范围与限制](SolidResourceGenerator/README.md) | [SolidResourceGenerator.zip](dist/SolidResourceGenerator.zip) |
@@ -17,6 +18,7 @@
 | 植物收获物生成器 | 自动列出已加载作物的食用和非食用收获物，通电生成，速度可调 0～100 kg/s，支持自动化启停 | [使用、收获物范围与限制](PlantResourceGenerator/README.md) | [PlantResourceGenerator.zip](dist/PlantResourceGenerator.zip) |
 | 食物发电器 | 按每份食物的千卡数输出等值瓦数，持续 10 秒，优先消耗腐烂物（600 W），支持自动化启停 | [供料、换算与限制](FoodPowerGenerator/README.md) | [FoodPowerGenerator.zip](dist/FoodPowerGenerator.zip) |
 | 快速真空 | 点击房间内部，自动按墙和门识别整间房并清除气体，保留液体、固体与建筑，无需框选或沙盒模式 | [使用、作用范围与限制](FastVacuum/README.md) | [FastVacuum.zip](dist/FastVacuum.zip) |
+| 电线负荷 200／500 千瓦 | 高负荷线路上限为 500 千瓦，其他电线和线桥为 200 千瓦，所有电线可直接穿墙 | [适用范围与安装](WireCapacity200kW/README.md) | [WireCapacity200kW.zip](dist/WireCapacity200kW.zip) |
 
 各 Mod 的版本、配置、使用方式和验证范围以对应目录中的说明为准。目前尚未完成游戏内验收，使用前请备份存档。
 
@@ -71,8 +73,12 @@ mods/Local/
 │   ├── FoodPowerGenerator.dll
 │   ├── mod.yaml
 │   └── mod_info.yaml
-└── FastVacuum/
-    ├── FastVacuum.dll
+├── FastVacuum/
+│   ├── FastVacuum.dll
+│   ├── mod.yaml
+│   └── mod_info.yaml
+└── WireCapacity200kW/
+    ├── WireCapacity200kW.dll
     ├── mod.yaml
     └── mod_info.yaml
 ```
@@ -104,6 +110,7 @@ dotnet build FoodResourceGenerator/FoodResourceGenerator.csproj -c Release "-p:G
 dotnet build PlantResourceGenerator/PlantResourceGenerator.csproj -c Release "-p:GameManagedPath=/absolute/path/to/Managed"
 dotnet build FoodPowerGenerator/FoodPowerGenerator.csproj -c Release "-p:GameManagedPath=/absolute/path/to/Managed"
 dotnet build FastVacuum/FastVacuum.csproj -c Release "-p:GameManagedPath=/absolute/path/to/Managed"
+dotnet build WireCapacity200kW/WireCapacity200kW.csproj -c Release "-p:GameManagedPath=/absolute/path/to/Managed"
 ```
 
 也可以通过环境变量 `ONI_MANAGED_PATH` 指定该目录。首次构建需要联网还原 `Lib.Harmony.Ref` 2.4.2 编译引用；游戏负责提供运行时依赖。
@@ -139,7 +146,7 @@ dotnet run --project tests/VacuumTool/VacuumTool.csproj -c Release
 
 ## 兼容性
 
-当前各 Mod 均以 `netstandard2.1` 为目标框架，引用 Harmony 2.4.2，声明 `APIVersion: 2`。快速真空声明最低版本 `744825`，其余已收录的 Mod 声明最低版本 `718946`。这些配置不代表已在对应游戏版本完成实测。游戏更新后，应使用当前游戏程序集重新编译并进行游戏内验证。
+当前各 Mod 均以 `netstandard2.1` 为目标框架，引用 Harmony 2.4.2，声明 `APIVersion: 2`。快速真空声明最低版本 `744825`，电线负荷 Mod 声明最低版本 `764025`，其余已收录的 Mod 声明最低版本 `718946`。这些配置不代表已在对应游戏版本完成实测。游戏更新后，应使用当前游戏程序集重新编译并进行游戏内验证。
 
 ## 项目结构
 
