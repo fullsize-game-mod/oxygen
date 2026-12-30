@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 480 480">
+<defs>
+  <linearGradient id="red" x2="0" y2="1">
+    <stop stop-color="#ffb579"/><stop offset=".21" stop-color="#ff7951"/><stop offset=".65" stop-color="#e74540"/><stop offset="1" stop-color="#912444"/>
+  </linearGradient>
+  <linearGradient id="steel" x2="0" y2="1">
+    <stop stop-color="#b6c4cc"/><stop offset=".25" stop-color="#677896"/><stop offset="1" stop-color="#33324d"/>
+  </linearGradient>
+  <linearGradient id="teal" x2="0" y2="1">
+    <stop stop-color="#b0ffe4"/><stop offset=".2" stop-color="#5acebe"/><stop offset=".8" stop-color="#23868d"/><stop offset="1" stop-color="#234761"/>
+  </linearGradient>
+  <linearGradient id="gold" x2="0" y2="1">
+    <stop stop-color="#fff3a6"/><stop offset=".3" stop-color="#ffc344"/><stop offset=".76" stop-color="#fc8832"/><stop offset="1" stop-color="#bc4532"/>
+  </linearGradient>
+  <g id="bolt" stroke-width="4">
+    <circle r="9" fill="#afc4ce"/><path d="M-4 3L4-3"/>
+  </g>
+  <g id="blade" stroke-width="4">
+    <path d="M-12-20Q-36-41-14-69Q6-74 26-65Q-7-57 7-22Z" fill="url(#gold)"/>
+    <path d="M-13-40Q-13-54 1-62" stroke="#fff093" fill="none"/>
+  </g>
+  <g id="cutter" stroke-width="5">
+    <path fill="#ffb13c" d="M-11-29V-38H11V-29L20-23L29-28L39-10L30-5V5L39 10L29 28L20 23L11 29V38H-11V29L-20 23L-29 28L-39 10L-30 5V-5L-39-10L-29-28L-20-23Z"/>
+    <circle r="19" fill="url(#steel)"/><path d="M-8 0H8"/>
+  </g>
+  <g id="foot">
+    <path d="M-40 421H40L53 449V469H-53V449Z" fill="url(#steel)"/>
+    <path d="M-31 456L-17 439M-7 456L7 439M17 456L31 439" stroke="#ffc546"/>
+  </g>
+</defs>
+<g stroke="#201a31" stroke-linejoin="round" stroke-linecap="round" stroke-width="9">
+  <!-- 背部回路与减震底座 -->
+  <path d="M201 260V170Q201 136 239 136H416Q455 136 455 177V332Q455 373 417 373H234" stroke-width="40" fill="none"/>
+  <path d="M201 260V170Q201 136 239 136H416Q455 136 455 177V332Q455 373 417 373H234" stroke-width="23" stroke="#d96a35" fill="none"/>
+  <path d="M230 131H414Q449 131 449 171V327" stroke="#ffca62" fill="none"/>
+  <path d="M438 182H472V205H438ZM438 304H472V327H438Z" fill="url(#steel)" stroke-width="6"/>
+  <use href="#foot" x="87"/><use href="#foot" x="383"/>
+  <rect x="34" y="305" width="395" height="130" rx="26" fill="url(#steel)"/>
+  <rect x="25" y="386" width="420" height="45" rx="13" fill="url(#teal)"/>
+  <path d="M54 408H114M346 408H413" stroke="#1c4354" stroke-width="12"/>
+  <path d="M157 389H308L298 433H167Z" fill="#24223c" stroke-width="6"/>
+  <path id="charge" d="M181 401H195V420H181ZM208 401H222V420H208ZM235 401H249V420H235ZM262 401H276V420H262Z" fill="#86ffb6" stroke="none"/>
+  <!-- 机械指针表 -->
+  <rect x="295" y="136" width="74" height="81" rx="8" fill="url(#steel)"/>
+  <path d="M252 149V120A80 80 0 0 1 412 120V149Z" fill="url(#gold)"/>
+  <path d="M268 133V120A64 64 0 0 1 396 120V133Z" fill="#ffefc1" stroke-width="6"/>
+  <path d="M282 105L291 108M301 78L307 87M332 69V80M361 79L355 87" stroke-width="6"/>
+  <path d="M374 92L380 106" stroke="#ed5239" stroke-width="12"/>
+  <path id="needle" d="M332 123V81" stroke="#c43237" stroke-width="8"/>
+  <circle cx="332" cy="122" r="9" fill="#4d5775" stroke-width="5"/>
+  <!-- 苹果形进料斗，叶片是把手 -->
+  <path d="M124 93L116 42L133 36L139 94Z" fill="#b36339" stroke-width="7"/>
+  <path d="M135 61Q144 7 217 12Q198 74 135 61Z" fill="#96d73e" stroke-width="8"/>
+  <path d="M136 60L183 34" stroke="#38704c" stroke-width="6"/>
+  <path d="M27 98Q36 46 113 70L135 80Q202 49 229 98Z" fill="url(#red)"/>
+  <path d="M28 115Q19 183 71 214L79 239H185L194 214Q248 183 233 115Z" fill="url(#red)"/>
+  <path d="M44 134Q43 169 71 190" stroke="#ffb577" stroke-width="11" fill="none"/>
+  <rect x="10" y="92" width="240" height="34" rx="13" fill="url(#steel)"/>
+  <rect x="31" y="103" width="198" height="11" rx="5" fill="#20192d" stroke="none"/>
+  <path d="M108 146H154L131 169ZM108 174H154L131 197Z" fill="#ffdc73" stroke-width="5"/>
+  <rect x="53" y="209" width="154" height="40" rx="10" fill="url(#gold)"/>
+  <!-- 双滚刀观察窗 -->
+  <rect x="16" y="233" width="230" height="153" rx="34" fill="url(#red)"/>
+  <rect x="37" y="252" width="187" height="108" rx="26" fill="#312039" stroke-width="7"/>
+  <g id="left" transform="translate(88 306)"><use href="#cutter"/></g>
+  <g id="right" transform="translate(172 306) rotate(30)"><use href="#cutter"/></g>
+  <path d="M53 283Q53 267 69 267H90" fill="none" stroke="#fff5ca" stroke-width="7" opacity=".65"/>
+  <use href="#bolt" x="38" y="369"/><use href="#bolt" x="211" y="369"/>
+  <!-- 铜制叶轮与固定电徽 -->
+  <circle cx="332" cy="270" r="115" fill="url(#teal)"/>
+  <path d="M246 217Q273 172 331 167" fill="none" stroke="#c3ffdc" stroke-width="7"/>
+  <circle cx="332" cy="270" r="88" fill="url(#steel)" stroke-width="7"/>
+  <circle id="stator" cx="332" cy="270" r="77" fill="#173049" stroke-width="6"/>
+  <g id="rotor" transform="translate(332 270)">
+    <use href="#blade"/><use href="#blade" transform="rotate(60)"/><use href="#blade" transform="rotate(120)"/>
+    <use href="#blade" transform="rotate(180)"/><use href="#blade" transform="rotate(240)"/><use href="#blade" transform="rotate(300)"/>
+  </g>
+  <circle cx="332" cy="270" r="39" fill="#242039" stroke="#ffbb50" stroke-width="5"/>
+  <path id="flash" d="M334 240L311 274H329L321 301L354 261H336L345 240Z" stroke="none" fill="#fff486"/>
+  <use href="#bolt" x="332" y="169"/><use href="#bolt" x="332" y="370"/>
+  <use href="#bolt" x="231" y="270"/><use href="#bolt" x="433" y="270"/>
+</g>
+</svg>

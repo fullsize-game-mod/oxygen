@@ -9,11 +9,13 @@ This repository contains mods for **Oxygen Not Included**, with a separate sourc
 | Mod | Overview | Documentation | Download |
 | --- | --- | --- | --- |
 | Adjustable Space Heater | Adds an independent Space Temperature Controller available from the start without research, with bidirectional −200 to 200°C control | [Usage, settings, and limits](AdjustableSpaceHeater/README.en.md) | [AdjustableSpaceHeater.zip](dist/AdjustableSpaceHeater.zip) |
+| Critter Cloning Pod | Clone 1–20 critters per batch with automation and automatic shutoff | [Usage and habitat requirements](CritterCloningPod/README.md) (Chinese) | [CritterCloningPod.zip](dist/CritterCloningPod.zip) |
+| Universal Resource Generator | One building for solids, liquids, gases, food ingredients, harvests and items, with separate gas and liquid outputs | [Usage and save migration](UniversalResourceGenerator/README.md) (Chinese) | [UniversalResourceGenerator.zip](dist/UniversalResourceGenerator.zip) |
 | Solid Resource Generator | Generates solid elements at 0–100 kg/s or pickupable items such as data banks at 0–100 items/s, with automation control | [Usage, resource support, and limits](SolidResourceGenerator/README.md) (Chinese) | [SolidResourceGenerator.zip](dist/SolidResourceGenerator.zip) |
 | Liquid Resource Generator | Generates a selected liquid element into liquid pipes, with an adjustable 0–100 kg/s rate limited by pipe capacity and automation start/stop control | [Usage, pipe output, and limits](LiquidResourceGenerator/README.md) (Chinese) | [LiquidResourceGenerator.zip](dist/LiquidResourceGenerator.zip) |
 | Food Resource Generator | Discovers item ingredients from loaded food recipes and generates them at 0–100 kg/s, with DLC, mod recipe, and automation support | [Usage, ingredients, and limits](FoodResourceGenerator/README.md) (Chinese) | [FoodResourceGenerator.zip](dist/FoodResourceGenerator.zip) |
 | Plant Resource Generator | Discovers edible and nonfood crop harvests from loaded plants and generates them at 0–100 kg/s, with automation support | [Usage, harvests, and limits](PlantResourceGenerator/README.md) (Chinese) | [PlantResourceGenerator.zip](dist/PlantResourceGenerator.zip) |
-| Food Power Generator | Converts selected food (10 J/kcal) or rot piles (600 J/kg) into electricity at up to 600 W, with automation control | [Fuel, conversion, and limits](FoodPowerGenerator/README.md) (Chinese) | [FoodPowerGenerator.zip](dist/FoodPowerGenerator.zip) |
+| Food Power Generator | Outputs 1 W per kcal per serving for 10 seconds. Uses rot piles first (600 W). Supports automation. | [Fuel, conversion, and limits](FoodPowerGenerator/README.md) (Chinese) | [FoodPowerGenerator.zip](dist/FoodPowerGenerator.zip) |
 | Fast Vacuum | Click inside a room to detect its walls and doors and remove all room gas, preserving liquids, solids, and buildings without dragging or sandbox mode | [Usage, scope, and limits](FastVacuum/README.md) (Chinese) | [FastVacuum.zip](dist/FastVacuum.zip) |
 
 See each mod's documentation for its version, settings, usage, and validation scope. In-game acceptance testing has not been completed; back up your saves before use. In-game mod names and custom strings are currently in Chinese.
@@ -38,6 +40,16 @@ mods/Local/
 │   ├── AdjustableSpaceHeater.dll
 │   ├── mod.yaml
 │   └── mod_info.yaml
+├── CritterCloningPod/
+│   ├── anim/assets/ccp_pod/
+│   ├── CritterCloningPod.dll
+│   ├── mod.yaml
+│   └── mod_info.yaml
+├── UniversalResourceGenerator/
+│   ├── anim/assets/urg_chamber/
+│   ├── UniversalResourceGenerator.dll
+│   ├── mod.yaml
+│   └── mod_info.yaml
 ├── SolidResourceGenerator/
 │   ├── SolidResourceGenerator.dll
 │   ├── mod.yaml
@@ -55,6 +67,7 @@ mods/Local/
 │   ├── mod.yaml
 │   └── mod_info.yaml
 ├── FoodPowerGenerator/
+│   ├── anim/assets/fpg_apple_mill/
 │   ├── FoodPowerGenerator.dll
 │   ├── mod.yaml
 │   └── mod_info.yaml
@@ -83,6 +96,8 @@ On Windows / Linux, this is usually `OxygenNotIncluded_Data/Managed` inside the 
 
 ```sh
 dotnet build AdjustableSpaceHeater/AdjustableSpaceHeater.csproj -c Release "-p:GameManagedPath=/absolute/path/to/Managed"
+dotnet build CritterCloningPod/CritterCloningPod.csproj -c Release "-p:GameManagedPath=/absolute/path/to/Managed"
+dotnet build UniversalResourceGenerator/UniversalResourceGenerator.csproj -c Release "-p:GameManagedPath=/absolute/path/to/Managed"
 dotnet build SolidResourceGenerator/SolidResourceGenerator.csproj -c Release "-p:GameManagedPath=/absolute/path/to/Managed"
 dotnet build LiquidResourceGenerator/LiquidResourceGenerator.csproj -c Release "-p:GameManagedPath=/absolute/path/to/Managed"
 dotnet build FoodResourceGenerator/FoodResourceGenerator.csproj -c Release "-p:GameManagedPath=/absolute/path/to/Managed"
@@ -93,7 +108,7 @@ dotnet build FastVacuum/FastVacuum.csproj -c Release "-p:GameManagedPath=/absolu
 
 Alternatively, set the `ONI_MANAGED_PATH` environment variable. The first build needs internet access to restore the `Lib.Harmony.Ref` 2.4.2 compile-time reference. The game supplies runtime dependencies.
 
-A successful build automatically updates `dist/<mod name>/` with only that mod's DLL and two YAML files. Game, Unity, and Harmony DLLs are not included. The build **does not update ZIP archives automatically**: before distribution, compress each entire generated mod folder into its corresponding installation package.
+A successful build automatically updates `dist/<mod name>/` with the mod's DLL and two YAML files. The critter cloning pod, universal resource generator and food power generator also include a required `anim/` directory. Game, Unity, and Harmony DLLs are not included. The build **does not update ZIP archives automatically**: before distribution, compress each entire generated mod folder into its corresponding installation package.
 
 ## Running isolated checks
 
@@ -105,15 +120,17 @@ dotnet run --project tests/SolidGeneration/SolidGeneration.csproj -c Release
 dotnet run --project tests/LiquidGeneration/LiquidGeneration.csproj -c Release
 dotnet run --project tests/FoodGeneration/FoodGeneration.csproj -c Release
 dotnet run --project tests/PlantGeneration/PlantGeneration.csproj -c Release
+dotnet run --project tests/Cloning/Cloning.csproj -c Release
 dotnet run --project tests/ResourceSidebar/ResourceSidebar.csproj -c Release
 dotnet run --project tests/VacuumTool/VacuumTool.csproj -c Release
 ```
 
 - `ThermalBehavior`: independent controller registration and configuration, plus heat-exchange direction, power budget, heat capacity, and temperature boundaries.
-- `SolidGeneration`: isolated solid and item production checks, including data bank identity, whole equipment units, fractional progress, rates, settings, operating conditions, invalid inputs, and resource menus, using test doubles at game boundaries.
+- `SolidGeneration`: isolated solid and item production checks, including data bank identity, whole equipment units, fractional progress, rates, settings, operating conditions, invalid inputs, and resource menus, using test doubles at game boundaries. Also covers all six universal generator modes and both pipe outputs.
 - `LiquidGeneration`: isolated Liquid Resource Generator checks for production rate, pipe connection/blockage, buffer capacity, liquid temperatures, settings, and resource lists, using test doubles at game boundaries.
 - `FoodGeneration`: isolated Food Resource Generator checks for item identity, mass/unit conversion, production rate, settings, unavailable ingredients, and resource lists, using test doubles at game boundaries.
 - `PlantGeneration`: crop harvest discovery, nonfood harvests and harvest seeds, mass conversion, production settings, invalid prefabs, and menu isolation, using test doubles at game boundaries.
+- `Cloning` checks batch size, habitat conditions, pausing, spawn timing and automatic shutoff.
 - `ResourceSidebar`: shared category/recycle-pool modeling across vanilla and all four generators, including overlapping solid and food harvests, repeated refreshes, and menu switching.
 - `VacuumTool`: whole-room and irregular-room detection, doors and airflow boundaries, liquid/vacuum connectivity, world edges, size limits, cancellation, gas removal requests, and tool registration isolation, using test doubles.
 
@@ -130,6 +147,8 @@ All listed mods currently target `netstandard2.1`, reference Harmony 2.4.2, and 
 ├── README.md                         # Chinese repository overview
 ├── README.en.md                      # English repository overview
 ├── AdjustableSpaceHeater/            # Space Heater mod source and documentation
+├── CritterCloningPod/                # Critter Cloning Pod
+├── UniversalResourceGenerator/       # Universal generator
 ├── SolidResourceGenerator/           # Solid generator mod source and documentation
 ├── LiquidResourceGenerator/          # Liquid generator mod source and documentation
 ├── FoodResourceGenerator/            # Food ingredient generator source and documentation
@@ -142,6 +161,7 @@ All listed mods currently target `netstandard2.1`, reference Harmony 2.4.2, and 
 │   ├── LiquidGeneration/             # Liquid production and pipe boundary checks
 │   ├── FoodGeneration/               # Food production and item boundary checks
 │   ├── PlantGeneration/              # Plant harvest and item boundary checks
+│   ├── Cloning/                     # Cloning batch checks
 │   ├── ResourceSidebar/              # Cross-generator sidebar recycle-pool checks
 │   └── VacuumTool/                   # Gas removal and tool registration checks
 └── dist/                             # Installable folders and ZIP archives for each mod

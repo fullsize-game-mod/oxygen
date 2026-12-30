@@ -11,5 +11,13 @@
     <Compile Include="../../SolidResourceGenerator/SolidResourceSupport.cs" Link="SolidResourceSupport.cs" />
     <Compile Include="../../SolidResourceGenerator/ItemResourceSupport.cs" Link="ItemResourceSupport.cs" />
     <Compile Include="../../SolidResourceGenerator/Patches.cs" Link="Patches.cs" />
+    <Compile Include="UniversalChecks.cs" />
+    <Compile Include="../../UniversalResourceGenerator/UniversalResourceGenerator.cs" />
+    <Compile Include="../../UniversalResourceGenerator/PipeOutputs.cs" />
+    <Compile Include="../../UniversalResourceGenerator/Resources.cs" />
+    <Compile Include="../../UniversalResourceGenerator/Patches.cs" Link="UniversalPatches.cs" />
+    <Compile Include="../../LiquidResourceGenerator/LiquidResourceSupport.cs" />
+    <Compile Include="../../FoodResourceGenerator/FoodResourceSupport.cs" />
+    <Compile Include="../../PlantResourceGenerator/PlantResourceSupport.cs" />
   </ItemGroup>
 </Project>

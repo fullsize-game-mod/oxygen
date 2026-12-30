@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="400" viewBox="0 0 200 400">
+  <defs>
+    <linearGradient id="glass" x2="0" y2="1">
+      <stop stop-color="#163252"/><stop offset=".65" stop-color="#238e9a"/><stop offset="1" stop-color="#69ecd2"/>
+    </linearGradient>
+    <linearGradient id="brass">
+      <stop stop-color="#bb5436"/><stop offset=".23" stop-color="#ffb54e"/><stop offset=".65" stop-color="#ffe293"/><stop offset="1" stop-color="#c35b3a"/>
+    </linearGradient>
+  </defs>
+  <g stroke="#281e39" stroke-width="7" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M36 324H14V100Q14 65 55 65M152 298H185V137" fill="none" stroke-width="22"/>
+    <path d="M36 324H14V100Q14 65 55 65M152 298H185V137" fill="none" stroke="#886e95" stroke-width="9"/>
+    <rect x="26" y="46" width="148" height="296" rx="49" fill="url(#glass)"/>
+    <g id="field" fill="#73ffe3" stroke="none">
+      <ellipse cx="100" cy="274" rx="61" ry="16"/>
+      <path d="M64 274L42 140H156L136 274Z" opacity=".25"/>
+    </g>
+    <g id="spark" fill="none" stroke="#b4fff3" stroke-width="4">
+      <circle cx="64" cy="122" r="9"/><circle cx="130" cy="104" r="5"/>
+      <circle cx="138" cy="240" r="8"/><circle cx="58" cy="252" r="4"/>
+    </g>
+    <g id="core">
+      <path fill="#ff947c" d="M82 171Q48 133 81 138L103 159Q128 116 135 141L126 172"/>
+      <path fill="#ffc29f" d="M130 193Q163 154 151 207Q143 241 97 229Q45 228 49 188Q54 151 95 155Q128 158 130 193Z"/>
+      <path fill="#fff0c8" stroke-width="4" d="M62 200Q94 183 113 220Q73 234 62 200"/>
+      <path fill="none" stroke-width="5" d="M65 183q6 7 12 0m16 0q6 7 12 0M84 191l2 1M119 207q-20 0-12 14"/>
+    </g>
+    <path d="M47 102V155M47 168V180M152 257V277" fill="none" stroke="#e8fffe" opacity=".6" stroke-width="9"/>
+    <rect x="64" y="6" width="72" height="36" rx="14" fill="#80738f"/>
+    <path d="M21 75L33 35Q97 13 167 35L179 75Q98 58 21 75Z" fill="url(#brass)"/>
+    <rect x="69" y="38" width="62" height="18" rx="8" fill="#65ffcb"/>
+    <path d="M18 303Q100 321 182 303L176 377H24Z" fill="url(#brass)"/>
+    <path d="M12 394L18 367H182L188 394Z" fill="#746581"/>
+    <rect x="53" y="299" width="94" height="62" rx="13" fill="#534965"/>
+    <path d="M67 331H82L91 313L104 347L114 326H133" fill="none" stroke="#97ffcb"/>
+    <path d="M34 330V346M166 330V346"/>
+  </g>
+</svg>

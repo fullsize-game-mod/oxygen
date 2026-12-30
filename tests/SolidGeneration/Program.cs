@@ -362,6 +362,8 @@ Check(GameUtil.Spawned.Count == before + 1 && !baseOperational.IsActive, "保存
 Console.WriteLine("PASS: vanilla and Spaced Out databank selection/production, hidden item exclusion and required/forbidden DLC restrictions.");
 Console.WriteLine("PASS: item discovery, databank identity, whole units, equipment mass, fractional rates, power, switching, settings, save fields, invalid prefabs, bounded spawning and shared categories.");
 
+UniversalChecks.Run();
+
 // 只替代游戏边界，执行的是正式生产组件；不模拟 UI、存档和物理系统。
 public class KMonoBehaviour
 {
@@ -429,7 +431,9 @@ public class Element
 {
     public Tag tag;
     public Tag materialCategory;
-    public bool IsSolid;
+    public bool IsSolid, IsGas, IsLiquid, IsVacuum;
+    public float lowTemp;
+    public Tag id => tag;
     public bool disabled;
     public float highTemp;
     public Substance substance = new Substance();
@@ -467,7 +471,7 @@ public static class Assets
 public class PrimaryElement
 {
     public float MassPerUnit, Units, Temperature;
-    public float Mass => MassPerUnit * Units;
+    public float Mass { get => MassPerUnit * Units; set => Units = value / MassPerUnit; }
 }
 public class KPrefabID
 {
@@ -486,7 +490,7 @@ public static class DlcManager
         (forbidden == null || Array.TrueForAll(forbidden, id => !ActiveDlcIds.Contains(id)));
 }
 public class Pickupable { }
-public class Building { }
+public class Building : KMonoBehaviour { public int GetUtilityOutputCell() => 0; }
 public class CreatureBrain { }
 public class MinionIdentity { }
 public class Uprootable { }
@@ -515,6 +519,8 @@ public static class Grid
 {
     public enum SceneLayer { Ore }
     public static bool Valid = true;
+    public static int OffsetCell(int cell, int offset) => cell + offset;
+    public static int PosToCell(GameObject go) => 0;
     public static int PosToCell(Vector3 position) => 0;
     public static bool IsValidCell(int cell) => Valid;
 }
