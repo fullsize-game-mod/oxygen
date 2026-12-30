@@ -27,3 +27,39 @@ for (int tick = 1; tick <= 450; tick++)
 }
 Check(state == (0, 0f, false), "批次结束");
 Console.WriteLine("克隆批量、环境、暂停、释放及停机检查通过");
+
+var original = Assets.Add("A", "Family");
+var first = Assets.Add("B", "Family");
+var second = Assets.Add("C", "Family");
+Assets.Add("Other", "OtherFamily");
+Assets.Add("Hidden", "Family", GameTags.HideFromSpawnTool);
+Assets.Add("Aquatic", "Family", GameTags.SwimmingCreature);
+Assets.Add("Robot", "Family", GameTags.Robot);
+Assets.Add("Baby", "Family").Components[typeof(BabyMonitor.Def)] = new BabyMonitor.Def();
+Assets.Add("Disabled", "Family").GetComponent<KPrefabID>().Enabled = false;
+var variants = Critters.Variants(original);
+Check(variants.Length == 2 && Array.IndexOf(variants, first) >= 0 && Array.IndexOf(variants, second) >= 0,
+    "只保留其他同族、同环境且可用的成年变种");
+var unknown = Assets.Add("Unknown", null);
+Assets.Add("Unknown2", null);
+Check(Critters.Variants(unknown).Length == 0, "缺失种族不能互相突变");
+Check(Critters.PickClone(unknown, Critters.Variants(unknown), 100, (_, _) => throw new Exception()) == unknown,
+    "无候选回退原种");
+Check(Cloning.MutationChance(-1) == 0 && Cloning.MutationChance(101) == 100 &&
+    Cloning.MutationChance(float.NaN) == 10 && Cloning.DefaultMutationChance == 10, "突变概率设置");
+
+for (int chance = 0; chance <= 100; chance++)
+{
+    int mutated = 0;
+    for (int roll = 0; roll < 100; roll++)
+    {
+        var result = Critters.PickClone(original, variants, chance, (min, max) => max == 100 ? roll : roll % max);
+        if (result != original)
+        {
+            Check(result == variants[roll % 2], "变种索引");
+            mutated++;
+        }
+    }
+    Check(mutated == chance, $"突变概率 {chance}%");
+}
+Console.WriteLine("同族筛选、无候选回退和 0～100% 全部概率检查通过");

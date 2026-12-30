@@ -7,6 +7,11 @@ namespace CritterCloningPod
         internal const int MaxBatch = 20;
         internal const float Duration = 30f;
 
+        internal const int DefaultMutationChance = 10;
+
+        internal static int MutationChance(float value) => float.IsNaN(value) || float.IsInfinity(value)
+            ? DefaultMutationChance : (int)Math.Round(Math.Max(0f, Math.Min(100f, value)));
+
         internal static int Quantity(float value) => float.IsNaN(value) || float.IsInfinity(value)
             ? 1 : (int)Math.Round(Math.Max(1f, Math.Min(MaxBatch, value)));
 

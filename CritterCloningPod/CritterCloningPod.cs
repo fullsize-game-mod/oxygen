@@ -4,9 +4,11 @@ using UnityEngine;
 namespace CritterCloningPod
 {
     [SerializationConfig(MemberSerialization.OptIn)]
-    public sealed class CritterCloningPod : KMonoBehaviour, ISim200ms, ISingleSliderControl, ISidescreenButtonControl
+    public sealed class CritterCloningPod : KMonoBehaviour, ISim200ms, ISliderControl, IMultiSliderControl, ISidescreenButtonControl
     {
         internal const string QuantityKey = "STRINGS.UI.CRITTERCLONINGPOD.QUANTITY";
+        internal const string MutationKey = "STRINGS.UI.CRITTERCLONINGPOD.MUTATION";
+        [Serialize] private int mutationChance = Cloning.DefaultMutationChance;
         [Serialize] private int quantity = 1;
         [Serialize] private int remaining;
         [Serialize] private float elapsed;
@@ -15,6 +17,8 @@ namespace CritterCloningPod
         private Filterable filter;
         private Operational operational;
         private GameObject template;
+        private GameObject[] variants = System.Array.Empty<GameObject>();
+        private ISliderControl[] controls;
 
         protected override void OnPrefabInit()
         {
@@ -28,6 +32,7 @@ namespace CritterCloningPod
         {
             base.OnSpawn();
             quantity = Cloning.Quantity(quantity);
+            mutationChance = Cloning.MutationChance(mutationChance);
             filter.onFilterChanged += Select;
             Select(filter.SelectedTag);
             if (remaining < 1 || remaining > Cloning.MaxBatch)
@@ -43,6 +48,7 @@ namespace CritterCloningPod
         private void Select(Tag tag)
         {
             template = Critters.Resolve(tag);
+            variants = Critters.Variants(template);
             if (template == null || tag != batchTag)
                 Cancel();
         }
@@ -57,9 +63,12 @@ namespace CritterCloningPod
         private void OnCopySettings(object data)
         {
             var source = (data as GameObject)?.GetComponent<CritterCloningPod>();
-            // Filterable 复制物种。只复制下一批数量，避免复制指令启动其他舱。
+            // Filterable 复制物种。只复制参数，避免复制指令启动其他舱。
             if (source != null && source != this)
+            {
                 quantity = source.quantity;
+                mutationChance = source.mutationChance;
+            }
         }
 
         private bool SuitableCell(int cell)
@@ -88,7 +97,9 @@ namespace CritterCloningPod
             if (!step.ready)
                 return;
 
-            var clone = GameUtil.KInstantiate(template, Grid.CellToPosCCC(cell, Grid.SceneLayer.Creatures),
+            // 逐只释放时判定，暂停、取消和切换物种不会提前消耗随机数。
+            var result = Critters.PickClone(template, variants, mutationChance, Random.Range);
+            var clone = GameUtil.KInstantiate(result, Grid.CellToPosCCC(cell, Grid.SceneLayer.Creatures),
                 Grid.SceneLayer.Creatures);
             clone.SetActive(true);
             remaining = step.remaining;
@@ -129,6 +140,26 @@ namespace CritterCloningPod
                 elapsed = 0f;
             }
             DetailsScreen.Instance.Refresh(gameObject);
+        }
+
+        public string SidescreenTitleKey => "STRINGS.UI.CRITTERCLONINGPOD.SETTINGS";
+        public ISliderControl[] sliderControls => controls ??= new ISliderControl[] { this, new MutationControl(this) };
+
+        private sealed class MutationControl : ISliderControl
+        {
+            private readonly CritterCloningPod owner;
+            internal MutationControl(CritterCloningPod owner) { this.owner = owner; }
+            public string SliderTitleKey => MutationKey;
+            public string SliderUnits => "%";
+            public int SliderDecimalPlaces(int index) => 0;
+            public float GetSliderMin(int index) => 0f;
+            public float GetSliderMax(int index) => 100f;
+            public float GetSliderValue(int index) => owner.mutationChance;
+            public void SetSliderValue(float value, int index) => owner.mutationChance = Cloning.MutationChance(value);
+            public string GetSliderTooltipKey(int index) => MutationKey + "_TOOLTIP";
+            public string GetSliderTooltip(int index) => owner.template == null ? "选择生物后查看可用变种。" :
+                owner.variants.Length == 0 ? "没有可用的同族变种，将生成原种。" :
+                $"每只释放时有 {owner.mutationChance}% 概率突变，随机生成 {owner.variants.Length} 种同族变种之一。";
         }
 
         public string SliderTitleKey => QuantityKey;
