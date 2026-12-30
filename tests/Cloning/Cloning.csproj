@@ -4,6 +4,8 @@
     <TargetFramework>net8.0</TargetFramework>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="../../CritterCloningPod/Genes.cs" Link="Genes.cs" />
+    <Compile Include="../../CritterCloningPod/GeneEffects.cs" Link="GeneEffects.cs" />
     <Compile Include="../../CritterCloningPod/Critters.cs" Link="Critters.cs" />
     <Compile Include="../../CritterCloningPod/Cloning.cs" Link="Cloning.cs" />
   </ItemGroup>

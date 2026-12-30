@@ -8,6 +8,8 @@ namespace CritterCloningPod
     {
         internal const string QuantityKey = "STRINGS.UI.CRITTERCLONINGPOD.QUANTITY";
         internal const string MutationKey = "STRINGS.UI.CRITTERCLONINGPOD.MUTATION";
+        internal const string GeneKey = "STRINGS.UI.CRITTERCLONINGPOD.GENE";
+        [Serialize] private int geneChance = Genes.DefaultChance;
         [Serialize] private int mutationChance = Cloning.DefaultMutationChance;
         [Serialize] private int quantity = 1;
         [Serialize] private int remaining;
@@ -33,6 +35,7 @@ namespace CritterCloningPod
             base.OnSpawn();
             quantity = Cloning.Quantity(quantity);
             mutationChance = Cloning.MutationChance(mutationChance);
+            geneChance = Cloning.MutationChance(geneChance, Genes.DefaultChance);
             filter.onFilterChanged += Select;
             Select(filter.SelectedTag);
             if (remaining < 1 || remaining > Cloning.MaxBatch)
@@ -68,6 +71,7 @@ namespace CritterCloningPod
             {
                 quantity = source.quantity;
                 mutationChance = source.mutationChance;
+                geneChance = source.geneChance;
             }
         }
 
@@ -101,6 +105,7 @@ namespace CritterCloningPod
             var result = Critters.PickClone(template, variants, mutationChance, Random.Range);
             var clone = GameUtil.KInstantiate(result, Grid.CellToPosCCC(cell, Grid.SceneLayer.Creatures),
                 Grid.SceneLayer.Creatures);
+            GeneEffects.Mark(clone, Genes.Roll(result, geneChance, Random.Range));
             clone.SetActive(true);
             remaining = step.remaining;
             if (remaining == 0)
@@ -143,21 +148,37 @@ namespace CritterCloningPod
         }
 
         public string SidescreenTitleKey => "STRINGS.UI.CRITTERCLONINGPOD.SETTINGS";
-        public ISliderControl[] sliderControls => controls ??= new ISliderControl[] { this, new MutationControl(this) };
+        public ISliderControl[] sliderControls => controls ??= new ISliderControl[]
+        {
+            this, new MutationControl(this, false), new MutationControl(this, true)
+        };
 
         private sealed class MutationControl : ISliderControl
         {
             private readonly CritterCloningPod owner;
-            internal MutationControl(CritterCloningPod owner) { this.owner = owner; }
-            public string SliderTitleKey => MutationKey;
+            private readonly bool attribute;
+            internal MutationControl(CritterCloningPod owner, bool attribute)
+            {
+                this.owner = owner;
+                this.attribute = attribute;
+            }
+            public string SliderTitleKey => attribute ? GeneKey : MutationKey;
             public string SliderUnits => "%";
             public int SliderDecimalPlaces(int index) => 0;
             public float GetSliderMin(int index) => 0f;
             public float GetSliderMax(int index) => 100f;
-            public float GetSliderValue(int index) => owner.mutationChance;
-            public void SetSliderValue(float value, int index) => owner.mutationChance = Cloning.MutationChance(value);
-            public string GetSliderTooltipKey(int index) => MutationKey + "_TOOLTIP";
-            public string GetSliderTooltip(int index) => owner.template == null ? "选择生物后查看可用变种。" :
+            public float GetSliderValue(int index) => attribute ? owner.geneChance : owner.mutationChance;
+            public void SetSliderValue(float value, int index)
+            {
+                if (attribute)
+                    owner.geneChance = Cloning.MutationChance(value, Genes.DefaultChance);
+                else
+                    owner.mutationChance = Cloning.MutationChance(value);
+            }
+            public string GetSliderTooltipKey(int index) => SliderTitleKey + "_TOOLTIP";
+            public string GetSliderTooltip(int index) => attribute
+                ? $"每只独立判定，有 {owner.geneChance}% 概率随机获得一个适用基因。可在生物详情查看效果。"
+                : owner.template == null ? "选择生物后查看可用变种。" :
                 owner.variants.Length == 0 ? "没有可用的同族变种，将生成原种。" :
                 $"每只释放时有 {owner.mutationChance}% 概率突变，随机生成 {owner.variants.Length} 种同族变种之一。";
         }

@@ -9,8 +9,8 @@ namespace CritterCloningPod
 
         internal const int DefaultMutationChance = 10;
 
-        internal static int MutationChance(float value) => float.IsNaN(value) || float.IsInfinity(value)
-            ? DefaultMutationChance : (int)Math.Round(Math.Max(0f, Math.Min(100f, value)));
+        internal static int MutationChance(float value, int fallback = DefaultMutationChance) => float.IsNaN(value) || float.IsInfinity(value)
+            ? fallback : (int)Math.Round(Math.Max(0f, Math.Min(100f, value)));
 
         internal static int Quantity(float value) => float.IsNaN(value) || float.IsInfinity(value)
             ? 1 : (int)Math.Round(Math.Max(1f, Math.Min(MaxBatch, value)));
